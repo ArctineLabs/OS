@@ -100,6 +100,7 @@ RUN echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/10-wheel && \
 
 RUN chmod 644 /usr/share/gnome-background-properties/spookymonth.xml
 RUN chmod 644 /usr/share/gnome-background-properties/kariya.xml
+RUN chmod 644 /usr/share/gnome-background-properties/samichlaus.xml
 
 RUN chmod 4755 /usr/bin/newgidmap && \
     chmod 4755 /usr/bin/newuidmap
