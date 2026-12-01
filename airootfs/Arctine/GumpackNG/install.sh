@@ -47,6 +47,30 @@ else
         InstallerRequirements_Memory_Judgement="BAD"
 fi
 
+
+# Get language
+
+case $(gum choose --header "Language / Langue / Sprache / Idioma:" --label-delimiter=":" "English:en" "Schweizer Hochdeutsch:de_CH" "Bundesdeutsch (DE):de_DE" "Français:fr") in #"Debug from source"
+    "en")
+        source /Arctine/Library/Translations/GumpackNG/install/en.arctinelocale
+    ;;
+    "fr")
+        source /Arctine/Library/Translations/GumpackNG/install/fr.arctinelocale
+    ;;
+    "de_CH")
+        source /Arctine/Library/Translations/GumpackNG/install/de_CH.arctinelocale
+    ;;
+    "de_DE")
+        source /Arctine/Library/Translations/GumpackNG/install/de_DE.arctinelocale
+    ;;
+    "es")
+        source /Arctine/Library/Translations/GumpackNG/install/es.arctinelocale
+    ;;
+    *)
+        exit 1
+    ;;
+esac
+
 checkrequirements() {
     ## Check if installation is even possible
 
@@ -59,41 +83,47 @@ checkrequirements() {
         ;;
     esac
 
-        case $InstallerRequirements_Memory_Judgement in
+    gum format -- "# $arlo_GumpackNG_checkrequirements_SystemRequirements" \
+        "- $arlo_GumpackNG_checkrequirements_BootedMode: $InstallerRequirements_BootMode ($InstallerRequirements_BootMode_Judgement)" \
+        "- $arlo_GumpackNG_checkrequirements_RAM: $InstallerRequirements_Memory $arlo_GumpackNG_checkrequirements_GB ($InstallerRequirements_Memory_Judgement)" \
+        "- $arlo_GumpackNG_checkrequirements_Network" \
+        "- $arlo_GumpackNG_checkrequirements_20GBFreeStorage"
+
+    case $InstallerRequirements_Memory_Judgement in
         GOOD)
-            echo "PASS: The installed RAM is above the recommended amount. ($InstallerRequirements_Memory GB > 8 GB)"
+            echo "$arlo_GumpackNG_checkrequirements_Judgement_Memory_Good ($InstallerRequirements_Memory $arlo_GumpackNG_checkrequirements_GB > 8 $arlo_GumpackNG_checkrequirements_GB)"
         ;;
         OK)
-            echo "WARN: The recommended amount of installed RAM is 8 GB. While $InstallerRequirements_Memory GB is supported, performance may be limited."
+            arlo_GumpackNG_checkrequirements_Judgement_Memory_Ok
         ;;
         BAD)
-            echo "FAIL: The installed RAM does not meet the minimum requirement of 4 GB RAM installed, and the installer can not continue."
+            echo "$arlo_GumpackNG_checkrequirements_Judgement_Memory_Bad"
         ;;
     esac
 
     case $InstallerRequirements_BootMode_Judgement in
         GOOD)
-            echo "PASS: The system is booted in UEFI mode. The installation can continue."
+            echo "$arlo_GumpackNG_checkrequirements_Judgement_Boot_Good"
         ;;
         BAD)
-            echo "FAIL: The system is booted in BIOS mode. For now, installing ArctineOS on legacy BIOS systems is not supported by this installer."
+            echo "$arlo_GumpackNG_checkrequirements_Judgement_Boot_Bad"
         ;;
     esac
 
     case $InstallerRequirements_CanInstall in
         yes)
-            case $(gum choose --header "Acknowledge information and continue installation?" "Yes" "No") in
-                "Yes")
+            case $(gum choose --header "$arlo_GumpackNG_checkrequirements_Accept" "$arlo_GumpackNG_Yes" "$arlo_GumpackNG_No") in
+                "$arlo_GumpackNG_Yes")
                     true
                 ;;
-                "No")
+                "$arlo_GumpackNG_No")
                     exit 1
                 ;;
             esac
         ;;
         no)
-            echo "The requirements have not been met and the installer cannot continue."
-            read -rp "Press [ENTER] to exit."
+            echo "$arlo_GumpackNG_checkrequirements_Fail"
+            read -rp "$arlo_GumpackNG_checkrequirements_Fail_EnterToExit"
             exit 1
         ;;
     esac
@@ -123,7 +153,7 @@ installation() {
 }
 
 askforreboot() {
-    if zenity --question --text="Restart now?"; then
+    if zenity --question --text="$arlo_GumpackNG_Installation_End_Header" --ok-label="" --cancel-label=""; then
         reboot
     else
         exit
