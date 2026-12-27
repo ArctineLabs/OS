@@ -38,7 +38,7 @@ gui() {
 
 upgrade() {
     # run bootc upgrade with administrative perms | take the output of the command and forward it except every line starts with # | render it in Zenity
-    sudo -A bootc upgrade 2>&1 | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="Updating system..." --pulsate
+    sudo -A bootc upgrade 2>&1 | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="Updating system..." --pulsate --auto-kill
 }
 
 error() {
