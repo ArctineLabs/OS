@@ -3,6 +3,7 @@ accent-color='red'
 font-name='IBM Plex Sans 11'
 document-font-name='IBM Plex Serif 12'
 monospace-font-name='IBM Plex Mono 11'
+icon-theme='Papirus-Light'
 
 [org.gnome.desktop.background]
 picture-uri='file:///usr/share/backgrounds/ArctineOS/samichlaus-bg.webp'
