@@ -13,7 +13,7 @@ if [[ -z ${ArCLI_DIR:-} ]]; then
     fi
 fi
 
-export ArCLI_VER="26.5"
+export ArCLI_VER="27.0"
 
 function scriptcolors() {
     # Reset
@@ -101,7 +101,7 @@ main() {
             limsg s 1 w "No command specified. Type arcli -h for help."
         ;;
         *)
-            modulerun "$@" || limsg s 1 e "Failed to run command $*. If you're sure the module exists, try running arcli permifix to repair executable permissions?"
+            modulerun "$@" || { exco=$? ;limsg s 1 e "The command $* exited with non-zero status ($exco)."; exit "$exco"; }
         ;;
     esac
 }
