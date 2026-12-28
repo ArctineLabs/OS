@@ -55,6 +55,9 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     sed -i 's|^HOME=.*|HOME=/var/home|' "/etc/default/useradd" && \
     /ctx/scripts/bootc-rootfs.sh
 
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    /ctx/scripts/extra.sh
+
 ARG CODENAME
 ARG MAJOR_VERSION
 

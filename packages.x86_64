@@ -226,6 +226,7 @@ wireless-regdb
 wpa_supplicant
 wvdial
 xdg-desktop-portal-gnome
+xdg-terminal-exec
 xdg-user-dirs
 xdg-user-dirs-gtk
 xdg-utils
