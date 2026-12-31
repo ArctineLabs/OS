@@ -21,11 +21,11 @@ gui() {
     # shellcheck disable=SC1091
     source /etc/os-release
     GUI_OPTION=$(zenity --question --title="Update ArctineOS" \
-        --text="$(pacman -Qiq milanium | head -n 2)" \
+        --text="$(pacman -Qiq milanium | head -n 2)\nNote: Arctualiza is now deprecated and may/may not be removed in future releases. Use Centrum to update instead." \
         --ok-label "Check and update system" \
         --cancel-label "Exit updater" \
         --extra-button "View release history" \
-        --icon software-update-available-symbolic) || export EXIT=yes
+        --icon dialog-warning-symbolic) || export EXIT=yes
     export GUI_OPTION
     if [[ $EXIT == "yes" ]]; then
         false
