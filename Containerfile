@@ -47,6 +47,16 @@ RUN makepkg -d --noconfirm
 USER root
 RUN pacman -U --noconfirm ./milanium*.pkg.tar.zst
 
+WORKDIR /centrum
+RUN chown -Rv nobody:nobody /centrum
+
+USER nobody
+RUN git clone https://github.com/ArctineLabs/Centrum.git .
+RUN makepkg -d --noconfirm
+
+USER root
+RUN pacman -U --noconfirm ./centrum*.pkg.tar.zst
+
 RUN --mount=type=tmpfs,dst=/tmp --mount=type=tmpfs,dst=/root \
     --mount=type=bind,from=ctx,source=/,target=/ctx \
     /ctx/scripts/initramfs.sh
@@ -57,6 +67,8 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     /ctx/scripts/extra.sh
+
+RUN git clone 
 
 ARG CODENAME
 ARG MAJOR_VERSION
@@ -94,7 +106,7 @@ RUN --mount=type=cache,dst=/var/cache \
 # Cleanup
 WORKDIR /
 RUN pacman -R mkinitcpio mkinitcpio-archiso --noconfirm
-RUN rm -rfv /milanium /airootfs
+RUN rm -rfv /milanium /airootfs /centrum
 
 # Permission setting
 RUN echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/10-wheel && \
