@@ -148,6 +148,7 @@ installation() {
       --filesystem btrfs \
       --bootloader systemd \
       --composefs-backend \
+      --karg=rhgb \
       --source-imgref docker://ghcr.io/arctinelabs/arctineos:latest \
       --target-imgref ghcr.io/arctinelabs/arctineos:latest | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="Installing to $TO_DISK..." --pulsate
 }
