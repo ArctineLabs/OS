@@ -9,54 +9,59 @@
 	<link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
 	<meta charset="UTF-8">
 
 	<style>
 		.desk {
-			background-image: url(assets/images/kariya-bg-l.webp);
+			background-image: url(https://github.com/daudix/assets/blob/main/wallpapers/waves/waves-l.jpg?raw=true);
 		}
 
 		@media (prefers-color-scheme: dark) { 
 			.desk {
-				background-image: url(assets/images/kariya-bg-d.webp);
+				background-image: url(https://github.com/daudix/assets/blob/main/wallpapers/waves/waves-d.jpg?raw=true);
 			}
 		}
 
 		.window {
-            background-color: #faf4edd8;
-            color: #464261
+            background-color: #eceff4d8;
+            color: #2e3440
         }
 
         button,
         .button {
-            background-color: #464261;
-            color: #faf4ed;
+            background-color: #2e3440;
+            color: #eceff4;
         }
 
         button:hover,
         .button:hover {
-            background-color: #b4637a;
-            color: #faf4ed;
+            background-color: #b48ead;
+            color: #eceff4;
         }
 
         @media (prefers-color-scheme: dark) {
             .window {
-                background-color: #191724d8;
-                color: #e0def4
+                background-color: #2e3440d8;
+                color: #eceff4
             }
 
             button,
             .button {
-                background-color: #e0def4;
-                color: #191724;
+                background-color: #eceff4;
+                color: #2e3440;
             }
 
             button:hover,
             .button:hover {
-                background-color: #eb6f92;
-                color: #191724;
+                background-color: #b48ead;
+                color: #eceff4;
             }
         }
+
+		* {
+			font-family: IBM Plex Sans;
+		}
 	</style>
 </head>
 
@@ -65,13 +70,13 @@
         <h1>ArctineOS</h1>
         <p>simple, opinionated and easy to use immutable distro.</p>
         <a class="button" href="https://github.com/ArctineLabs/OS">view repo</a>
-        <a class="button" href="https://github.com/ArctineLabs/OS/actions/runs/41338307515/artifacts/13096491328">download artifact (x64)</a>
+        <a class="button" href="https://repo.rootsource.cc/ISO/Nucleus%20%28Arctine%20OS%29/Boesapfel/Artifacts/ArctineOS-ISO.zip">download artifact (x64)</a>
 		<br>
-		<small style="overflow-wrap: break-word;">digest/hash: sha256:f9fc03d473fff2d8811960ebdc613558b4f9d9eacc20ea78fb73bdb24076a202</small>
+		<small style="overflow-wrap: break-word;">digest/hash: sha256:e8cd6f805657ed1f2bab3f0930fbc4828b6b2900322bdaf94396781fb76cb254</small>
 		<hr>
 		<div class="notice">
-			<p>Latest release: ArctineOS 26.11 Kariya</p>	
-        	<a class="button" style="display: block; width: 100%; box-sizing: border-box;" href="https://github.com/ArctineLabs/OS/releases/tag/v26.11">view changelog & info</a>
+			<p>Latest release: ArctineOS 27.01 Boesapfel</p>	
+        	<a class="button" style="display: block; width: 100%; box-sizing: border-box;" href="https://github.com/ArctineLabs/OS/releases/tag/v27.01">view changelog & info</a>
 		</div>
 		<h2>what is ArctineOS?</h2>
 		<p>an immutable arch-based distro designed for simplicity and ease of use, with sane defaults.</p>
@@ -91,6 +96,9 @@
 		<h3>tools from many distros</h3>
 		<p>using Distrobox and Toolbox, you can install packages from multiple distros (like Arch, Debian, Linux Mint, Ubuntu, Fedora, Void Linux, Alpine Linux etc.) without modifying your system.</p>
 		<p>it all runs in containers using podman!</p>
+
+		<h3><a href="https://github.com/ArctineLabs/Centrum">centrum</a></h3>
+		<p>a system management tool for ArctineOS. it replaces Arctualiza for updates, and makes it easier to set bootc settings with a GUI.</p>
 
 		<h2>what does Milanium include?</h2>
 
@@ -121,5 +129,7 @@
 
 		<hr>
 		<center><p>(&#8579;) <a href="https://arctine.rootsource.cc">Arctine Laboratories 2022-2026</a></p></center>
+		<center><p>background <a href="https://github.com/daudix/assets/tree/main/wallpapers/waves">"Waves"</a> made by <a href="https://daudix.one">David Lapshin</a></p></center>
+		<center><small>david if you see this lmk in dms if i should remove your bg</small></center>
 	</div>
 </body>
