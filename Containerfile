@@ -68,8 +68,6 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     /ctx/scripts/extra.sh
 
-RUN git clone 
-
 ARG CODENAME
 ARG MAJOR_VERSION
 
