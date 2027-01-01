@@ -22,6 +22,6 @@ set -xeuo pipefail
 
 git clone https://github.com/GustavoWidman/nautilus-open-in-ptyxis.git; pushd nautilus-open-in-ptyxis
 	chmod +x install.sh
-	yes n | ./install.sh
+	yes n | ./install.sh || true
 popd
 
